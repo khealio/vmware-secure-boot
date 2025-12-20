@@ -9,7 +9,7 @@ if [[ "$USER" == "root" ]]; then
     mkdir $DIR
 
     # Run on script exit under any conditions
-    trap 'rm -rf DIR' EXIT
+    trap 'rm -rf $DIR' EXIT
 
     echo "Generating new secure boot keys -- they expire in 1000 years"
     openssl req -new -x509 -newkey rsa:2048 -keyout $DIR/MOK.priv -outform DER -out $DIR/MOK.der -nodes -days 36500 -subj "/CN=VMware/"
