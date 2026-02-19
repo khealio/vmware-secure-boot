@@ -27,7 +27,9 @@ if [[ "$USER" == "root" ]]; then
         echo $SIGNING_ERROR_RETRY
 
         # VMWare normally runs this command
-        vmware-modconfig --console --install-all
+        modconf=$(vmware-modconfig --console --install-all)
+
+        echo "vmware-modconfig returned ${modconf}"
 
         echo "Signing vmmon kernel module"
 
